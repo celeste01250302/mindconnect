@@ -11,7 +11,8 @@ Rules:
 - Keep each section to 1–3 short sentences. Empathetic, plain language.
 - Reply in the same language the user wrote in (Traditional Chinese, Simplified Chinese, or English).`;
 
-async function callClaude(userPrompt: string): Promise<string> {
+/** Google Gemini free-tier API (API key from Google AI Studio). */
+async function callGemini(userPrompt: string): Promise<string> {
   const settings = await getAISettings();
   const key = settings.apiKey?.trim();
   if (!key) {
@@ -21,19 +22,20 @@ async function callClaude(userPrompt: string): Promise<string> {
     throw new Error("NO_CONSENT");
   }
 
-  const res = await fetch("https://api.anthropic.com/v1/messages", {
+  const model = settings.model || "gemini-2.0-flash";
+  const url =
+    `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+
+  const res = await fetch(url, {
     method: "POST",
-    headers: {
-      "content-type": "application/json",
-      "x-api-key": key,
-      "anthropic-version": "2023-06-01",
-      "anthropic-dangerous-direct-browser-access": "true",
-    },
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({
-      model: settings.model || "claude-sonnet-4-20250514",
-      max_tokens: 1024,
-      system: SYSTEM,
-      messages: [{ role: "user", content: userPrompt }],
+      systemInstruction: { parts: [{ text: SYSTEM }] },
+      contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+      generationConfig: {
+        temperature: 0.7,
+        maxOutputTokens: 1024,
+      },
     }),
   });
 
@@ -45,13 +47,15 @@ async function callClaude(userPrompt: string): Promise<string> {
     } catch {
       detail = await res.text();
     }
-    throw new Error(`Claude API ${res.status}: ${detail}`);
+    throw new Error(`Gemini API ${res.status}: ${detail}`);
   }
 
   const data = await res.json();
-  const text = data?.content?.[0]?.text;
+  const text = data?.candidates?.[0]?.content?.parts
+    ?.map((p: { text?: string }) => p.text || "")
+    .join("");
   if (typeof text !== "string" || !text.trim()) {
-    throw new Error("Empty response from Claude");
+    throw new Error("Empty response from Gemini");
   }
   return text.trim();
 }
@@ -88,7 +92,7 @@ User input:
 """
 ${input}
 """`;
-    const raw = await callClaude(prompt);
+    const raw = await callGemini(prompt);
     const obj = parseJsonBlock<DecodeResult>(raw);
     if (!obj.A || !obj.B || !obj.C || !obj.D || !obj.E) {
       throw new Error("Incomplete decode result");
@@ -113,7 +117,7 @@ Return ONLY JSON with keys:
   "questions": ["three gentle self-reflection questions"],
   "nextStep": "1-2 sentences: a calm, optional next step (no manipulation)"
 }`;
-    const raw = await callClaude(prompt);
+    const raw = await callGemini(prompt);
     const obj = parseJsonBlock<Reflection>(raw);
     if (!obj.reflection || !Array.isArray(obj.questions)) {
       throw new Error("Incomplete reflection result");
@@ -136,7 +140,7 @@ Situation:
 """
 ${input}
 """`;
-    const raw = await callClaude(prompt);
+    const raw = await callGemini(prompt);
     const obj = parseJsonBlock<{ replies: string[] }>(raw);
     if (!Array.isArray(obj.replies) || obj.replies.length < 1) {
       throw new Error("Incomplete replies result");

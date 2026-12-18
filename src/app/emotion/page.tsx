@@ -60,7 +60,7 @@ export default function EmotionPage() {
       if (!ok) {
         setToast({
           open: true,
-          message: "請先完成知情同意並在 AI 設定中填入 Claude API Key",
+          message: "請先完成知情同意並在 AI 設定中填入 Gemini API Key（免費）",
           type: "error",
         });
         return;
@@ -78,7 +78,7 @@ export default function EmotionPage() {
         open: true,
         message:
           msg === "NO_API_KEY"
-            ? "請先在 AI 設定中填入 Claude API Key"
+            ? "請先在 AI 設定中填入 Gemini API Key（免費）"
             : msg === "NO_CONSENT"
               ? "請先完成知情同意"
               : msg,

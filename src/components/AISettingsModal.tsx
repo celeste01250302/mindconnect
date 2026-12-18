@@ -77,23 +77,55 @@ export function AISettingsModal({ open, onClose, onSaved }: Props) {
         </>
       }
     >
-      <div className="space-y-3">
-        <label className="block text-sm font-medium text-text-main">
-          {t("aiSettings.keyLabel")}
-          {hasKey && (
-            <span className="ml-2 text-xs font-normal text-fact-text">● saved</span>
-          )}
-        </label>
-        <input
-          type="password"
-          autoComplete="off"
-          value={key}
-          onChange={(e) => setKey(e.target.value)}
-          placeholder={hasKey ? "••••••••••••" : t("aiSettings.keyPlaceholder")}
-          className="w-full rounded-[16px] border border-border-soft bg-bg-card px-4 py-3 text-sm text-text-main focus:outline-none focus:ring-2 focus:ring-purple-primary/40"
-        />
-        <p className="text-xs text-text-muted">{t("aiSettings.keyHint")}</p>
-        {msg && <p className="text-xs text-fact-text">{msg}</p>}
+      <div className="space-y-4">
+        {/* How to get free key */}
+        <div className="rounded-[16px] border border-border-soft bg-bg-subtle px-4 py-3">
+          <p className="text-sm font-medium text-purple-text mb-2">
+            {t("aiSettings.guideTitle")}
+          </p>
+          <ol className="list-decimal pl-5 space-y-1.5 text-sm text-text-main">
+            <li>
+              {t("aiSettings.guide1")}{" "}
+              <a
+                href="https://aistudio.google.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-purple-primary underline underline-offset-2"
+              >
+                aistudio.google.com
+              </a>
+            </li>
+            <li>{t("aiSettings.guide2")}</li>
+            <li>{t("aiSettings.guide3")}</li>
+          </ol>
+          <a
+            href="https://aistudio.google.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex mt-3 text-sm font-medium text-purple-primary underline underline-offset-2 touch-target"
+          >
+            {t("aiSettings.guideLink")} →
+          </a>
+        </div>
+
+        <div className="space-y-2">
+          <label className="block text-sm font-medium text-text-main">
+            {t("aiSettings.keyLabel")}
+            {hasKey && (
+              <span className="ml-2 text-xs font-normal text-fact-text">● saved</span>
+            )}
+          </label>
+          <input
+            type="password"
+            autoComplete="off"
+            value={key}
+            onChange={(e) => setKey(e.target.value)}
+            placeholder={hasKey ? "••••••••••••" : t("aiSettings.keyPlaceholder")}
+            className="w-full rounded-[16px] border border-border-soft bg-bg-card px-4 py-3 text-sm text-text-main focus:outline-none focus:ring-2 focus:ring-purple-primary/40"
+          />
+          <p className="text-xs text-text-muted">{t("aiSettings.keyHint")}</p>
+          {msg && <p className="text-xs text-fact-text">{msg}</p>}
+        </div>
       </div>
     </Modal>
   );

@@ -64,7 +64,7 @@ export default function DecodePage() {
       const msg = e instanceof Error ? e.message : "整理時發生問題";
       setToast({
         open: true,
-        message: msg === "NO_API_KEY" ? "請先在 AI 設定中填入 Claude API Key" : msg === "NO_CONSENT" ? "請先完成知情同意" : msg,
+        message: msg === "NO_API_KEY" ? "請先在 AI 設定中填入 Gemini API Key（免費）" : msg === "NO_CONSENT" ? "請先完成知情同意" : msg,
         type: "error",
       });
     } finally {
