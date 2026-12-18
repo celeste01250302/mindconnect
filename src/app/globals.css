@@ -1,0 +1,121 @@
+@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap");
+
+/* ========== Design Tokens ========== */
+:root {
+  --bg-page: #FAF8F5;
+  --bg-card: #FFFFFF;
+  --bg-subtle: #F3EFEA;
+  --border-soft: #E8E2D9;
+  --purple-primary: #846CA6;
+  --purple-hover: #6D568E;
+  --purple-light: #F2EEF7;
+  --purple-text: #594378;
+  --ai-sparkle: #9D7FEA;
+  --fact-bg: #EEF4F2;
+  --fact-text: #3B594F;
+  --guess-bg: #FCF4EC;
+  --guess-text: #7A5230;
+  --text-main: #38333E;
+  --text-muted: #787180;
+  --danger-soft: #C96A6A;
+  --danger-bg: #FDF2F2;
+  --font-sans: "Noto Sans TC", "Noto Sans", system-ui, sans-serif;
+  --font-handwriting: "Iansui", "Noto Sans TC", "Noto Sans", system-ui, sans-serif;
+  --shadow-soft: 0 6px 24px rgba(56, 51, 62, 0.04);
+}
+
+@theme inline {
+  --color-bg-page: var(--bg-page);
+  --color-bg-card: var(--bg-card);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-border-soft: var(--border-soft);
+  --color-purple-primary: var(--purple-primary);
+  --color-purple-hover: var(--purple-hover);
+  --color-purple-light: var(--purple-light);
+  --color-purple-text: var(--purple-text);
+  --color-ai-sparkle: var(--ai-sparkle);
+  --color-fact-bg: var(--fact-bg);
+  --color-fact-text: var(--fact-text);
+  --color-guess-bg: var(--guess-bg);
+  --color-guess-text: var(--guess-text);
+  --color-text-main: var(--text-main);
+  --color-text-muted: var(--text-muted);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-bg: var(--danger-bg);
+  --font-sans: var(--font-sans);
+  --font-handwriting: var(--font-handwriting);
+  --shadow-soft: var(--shadow-soft);
+  --radius-card: 18px;
+  --radius-pill: 999px;
+}
+
+@font-face {
+  font-family: "Iansui";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("https://cdn.jsdelivr.net/npm/@fontsource/iansui@5.3.2/files/iansui-chinese-traditional-400-normal.woff2") format("woff2"),
+       url("https://cdn.jsdelivr.net/npm/@fontsource/iansui@5.3.2/files/iansui-chinese-traditional-400-normal.woff") format("woff");
+  unicode-range: U+4E00-9FFF, U+3400-4DBF, U+F900-FAFF, U+20000-2A6DF;
+}
+
+@font-face {
+  font-family: "Iansui";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("https://cdn.jsdelivr.net/npm/@fontsource/iansui@5.3.2/files/iansui-latin-400-normal.woff2") format("woff2"),
+       url("https://cdn.jsdelivr.net/npm/@fontsource/iansui@5.3.2/files/iansui-latin-400-normal.woff") format("woff");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  line-height: 1.7;
+  letter-spacing: 0.03em;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-handwriting {
+  font-family: var(--font-handwriting);
+  line-height: 1.8;
+  letter-spacing: 0.06em;
+}
+
+.textarea-diary {
+  background-color: var(--bg-card);
+  background-image: radial-gradient(#E2DCD3 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.shadow-soft { box-shadow: var(--shadow-soft); }
+
+.ai-sparkle-border {
+  box-shadow: 0 0 0 2px var(--ai-sparkle), 0 6px 24px rgba(157, 127, 234, 0.15);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--purple-primary);
+  outline-offset: 2px;
+}
+
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
