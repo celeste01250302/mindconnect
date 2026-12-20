@@ -1,5 +1,5 @@
 import type { AIProvider, DecodeResult, EmotionInput, Reflection, Tone } from "./types";
-import { getAISettings } from "./settings";
+import { getAISettings, CURRENT_MODEL } from "./settings";
 
 const SYSTEM = `You are a warm, careful reflection assistant inside MindConnect.
 Rules:
@@ -22,7 +22,7 @@ async function callGemini(userPrompt: string): Promise<string> {
     throw new Error("NO_CONSENT");
   }
 
-  const model = settings.model || "gemini-3.8-flash";
+  const model = CURRENT_MODEL; // 固定使用目前模型，忽略本機舊設定
   const url =
     `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
 
