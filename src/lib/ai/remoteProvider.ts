@@ -22,7 +22,7 @@ async function callGemini(userPrompt: string): Promise<string> {
     throw new Error("NO_CONSENT");
   }
 
-  const model = settings.model || "gemini-2.0-flash";
+  const model = settings.model || "gemini-3.8-flash";
   const url =
     `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
 

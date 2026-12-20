@@ -15,7 +15,7 @@ const DEFAULTS: AISettings = {
   apiKey: "",
   consentAccepted: false,
   consentAt: null,
-  model: "gemini-2.0-flash",
+  model: "gemini-3.8-flash",
 };
 
 function openDB(): Promise<IDBDatabase> {
